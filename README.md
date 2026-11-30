@@ -6,7 +6,7 @@
 
 ## 这是什么
 
-AI PM SkillKit 不是零散的 Prompt，而是一套按工作职责组织的 AI 产品经理工具箱。当前保留 19 个独立 Skill 和 1 个项目 Workflow。
+AI PM SkillKit 不是零散的 Prompt，而是一套按工作职责组织的 AI 产品经理工具箱。当前保留 20 个独立 Skill 和 1 个项目 Workflow。
 
 每个 Skill 都包含：
 
@@ -42,6 +42,7 @@ AI PM SkillKit 不是零散的 Prompt，而是一套按工作职责组织的 AI 
 |---|---|
 | [data-analysis](skills/data/data-analysis/SKILL.md) | 指标、漏斗、用户分层和异常诊断 |
 | [product-experience-report](skills/product-experience-report/SKILL.md) | 产品体验、五要素和体验问题分析 |
+| [search-pm-perspective](skills/search-pm-perspective/SKILL.md) | 搜推与 AI 策略评审、指标异动排查和可证伪的实验设计，参考「大厂策略产品搬砖狗」公开笔记 |
 
 ### 4. 审核、评估与质量控制
 
@@ -108,7 +109,7 @@ ai-pm-skills/
 │   ├── 需求与方案设计
 │   │   └── ai-requirements-analysis / dialogue-strategy-designer / prompt-writing
 │   ├── 数据与产品分析
-│   │   └── data-analysis / product-experience-report
+│   │   └── data-analysis / product-experience-report / search-pm-perspective
 │   ├── 审核与质量控制
 │   │   ├── ai-product-portfolio-review
 │   │   └── skill-quality-checker
@@ -129,7 +130,7 @@ ai-pm-skills/
 
 ## 源码与打包状态
 
-当前 `dist/` 中有 12 个已打包文件，均与当前保留的源码或 Workflow 对应。
+当前 `dist/` 中有 13 个已打包文件，均与当前保留的源码或 Workflow 对应。
 
 以下 Skill 当前有源码，但还没有对应的 `.skill` 包：
 
@@ -203,7 +204,7 @@ ai-pm-project-workflow
 
 ## 📜 版权与使用声明
 
-本仓库所有内容（包括但不限于源代码、文档、设计方案、方法论、数据）的著作权归 **Alaraby527** 所有。
+本仓库原创内容的著作权归 **Alaraby527** 所有。第三方材料的权利归其各自的权利人。[search-pm-perspective 的样本与证据](skills/search-pm-perspective/references/evidence.md)保留了所参考博主的署名及原帖出处。
 
 ### ⚠️ 未经书面授权，禁止以下行为
 
