@@ -42,7 +42,7 @@ AI PM SkillKit 不是零散的 Prompt，而是一套按工作职责组织的 AI 
 |---|---|
 | [data-analysis](skills/data/data-analysis/SKILL.md) | 指标、漏斗、用户分层和异常诊断 |
 | [product-experience-report](skills/product-experience-report/SKILL.md) | 产品体验、五要素和体验问题分析 |
-| [search-pm-perspective](skills/search-pm-perspective/SKILL.md) | 搜推与 AI 策略评审、指标异动排查和可证伪的实验设计，参考「大厂策略产品搬砖狗」公开笔记 |
+| [search-pm-perspective](skills/search-pm-perspective/SKILL.md) | 遇到搜不到、推荐冷启动、搜推指标异动、竞对搜索评测或策略去留时，用它给排查顺序、验证方案和验收标准。方法源自「大厂策略产品搬砖狗」公开笔记。 |
 
 ### 4. 审核、评估与质量控制
 
