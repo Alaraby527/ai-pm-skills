@@ -1,31 +1,45 @@
 ---
 name: vibe-coding-project
-description: "Vibe Coding 真实项目推进方法论。用 Prompt 驱动 AI 完成一个真实软件项目的七阶段工作流：需求对齐→开源调研→方案输出→MVP开发→项目测试→Bug改进→最终交付。覆盖需求锁定、自动化边界划分、PRD 事实源建立、七层方案检查、AGENTS.md 规则固化、MVP 闭环拆分、TDD 三层验收、只读冒烟、系统化调试、最小修复与原路径回归；并附带十条可自查硬规则（规格先行、先查轮子、五节 spec、七层 plan、三层验收、冒烟只读、前后端分离、Git 纪律、破坏性操作禁令），每条都给出可直接运行的检查命令，便于在 Claude Code / Cursor / Codex 等任意 agent 里强制执行。当用户说「Vibe Coding」「用 AI 做项目」「AI 驱动开发」「怎么用 Prompt 带 AI 做项目」「AI 开发方法论」「vibe coding 流程」「AI 写项目怎么推进」时触发。"
+description: "Vibe Coding 新项目严格流程：用一个 AI 在不同对话中模拟产品、UX、架构、开发、测试组成的完整团队，按需求对齐→开源调研→方案输出→MVP开发→项目测试→Bug改进→最终交付七阶段推进。用 spec/design/decisions/plan/tasks/handoff 事实文件解决跨对话上下文丢失、需求与开发不一致、设计被跳过等问题，并提供角色写入边界、Pull→Recap→Conflict check→Work→Writeback 接力协议、上下文门禁脚本、10 条工程硬规则、2 条协作硬规则和 29 个 Prompt 模板。默认面向从零开始且希望严格控制流程的项目；轻量项目可裁剪。当用户说「Vibe Coding」「用 AI 做新项目」「模拟完整产品团队」「多个对话上下文不同步」「需求和开发对不上」「设计对话和开发对话接不上」时触发。"
 ---
 
 # Vibe Coding 项目推进方法论
 
 ## 简介
 
+**默认适用模式**：从零开始的新项目、希望严格按阶段推进、用一个 AI 在多个对话里模拟完整产品团队。不建议把它无差别套到一次性脚本或小型维护任务；这些场景使用文末的裁剪规则。
+
 **干什么的**：教你用结构化 Prompt 驱动 AI（如 Cursor / Claude Code / Devin）从零到一完成一个真实软件项目，避免"AI 写了一堆但项目跑偏、无法验收、bug 满天飞"的常见问题。
 
-**核心方法论**：七阶段推进法 —— 需求对齐 → 开源调研 → 方案输出 → MVP 开发 → 项目测试 → Bug 改进 → 最终交付。每一阶段有明确的 Prompt 模板、产出物和验收门槛，不通过当前阶段不进入下一阶段。
+**核心方法论**：七阶段推进法 + 跨对话上下文接力协议 —— 需求对齐 → 开源调研 → 方案输出 → MVP 开发 → 项目测试 → Bug 改进 → 最终交付。每一阶段有明确的 Prompt 模板、产出物和验收门槛，不通过当前阶段不进入下一阶段。所有对话共享同一套事实源：`spec.md`（要什么）、`design.md`（界面怎么表达）、`decisions.md`（已定决策）、`plan.md`（七层技术方案）、`tasks.md`（做到哪）和 `handoff.md`（下一次从哪继续），并由根目录 `AGENTS.md` 固化跨 agent 的稳定约定。
 
 **你能得到什么**：
-- 一份可直接复制的七阶段 Prompt 模板合集（references/prompts.md，26 个节点）
-- 三层验收清单（状态层 / 内容层 / 页面链路层）
-- **十条硬规则 + 可执行自查命令**（references/hard-rules.md），不依赖任何插件或平台，在 Claude Code / Cursor / Codex / DSH 里都能用
-- 完整实战案例（AI 评测自迭代工作台，23 个真实对话节点）
+- 一份可直接复制的七阶段 Prompt 模板合集 + 3 个跨对话协作模板（references/prompts.md，共 29 个节点）
+- 跨对话上下文接力协议（references/context-handoff.md）：角色分工、文件优先级、交接格式、冲突处理与工具映射
+- 三层验收清单（状态层 / 内容层 / 页面链路层）+ 开发前上下文门禁
+- **10 条工程硬规则 + 2 条协作硬规则 + 可执行自查命令**（references/hard-rules.md），不依赖任何插件或平台，在 Claude Code / Cursor / Codex / DSH 里都能用
+- 完整实战案例（AI 评测自迭代工作台，六角色串行接力）
 
 **文件结构**：
 ```
 vibe-coding-project/
-├── SKILL.md                              # 主文档：触发条件 + 七阶段工作流 + 质量红线 + 硬规则摘要
+├── SKILL.md                              # 主文档：七阶段工作流 + 跨对话接力 + 质量红线
 └── references/
-    ├── prompts.md                         # 七阶段完整 Prompt 模板合集（26 个节点）
-    ├── acceptance-checklist.md            # 三层验收清单与质量门禁
-    ├── hard-rules.md                      # 十条硬规则 + 可执行自查命令 + 开工/收尾检查清单
-    └── case-example.md                    # 完整案例：AI 评测自迭代工作台
+    ├── context-handoff.md                 # 跨对话/跨角色上下文接力协议
+    ├── prompts.md                         # 29 个 Prompt 模板（26 个七阶段 + 3 个协作模板）
+    ├── acceptance-checklist.md            # 上下文门禁 + 三层验收清单
+    ├── hard-rules.md                      # 10 条工程规则 + 2 条协作规则 + 自查命令
+    ├── case-example.md                    # 完整案例：AI 评测自迭代工作台
+    ├── templates/
+    │   ├── AGENTS.md                      # 项目不可变约定与接力规则模板
+    │   ├── spec.md                        # 需求事实源模板
+    │   ├── design.md                      # UI/交互设计事实源模板
+    │   ├── decisions.md                   # 已确认决策、ADR 与开放问题模板
+    │   ├── plan.md                        # 七层实施计划模板
+    │   ├── tasks.md                       # 任务、owner、依赖与证据模板
+    │   └── handoff.md                     # 每次对话结束后的交接模板
+    └── scripts/
+        └── context-gate.sh                # 开发前上下文门禁检查
 ```
 
 ## 触发场景
@@ -36,6 +50,7 @@ vibe-coding-project/
 - "怎么用 Prompt 带 AI 把一个项目做完？"
 - "AI 写代码总是写着写着就偏了，怎么办？"
 - "有没有一套 AI 开发项目的方法论？"
+- "我开了很多对话，需求和开发不同步" / "多个 agent 之间上下文断了"
 
 ## 输入要求
 
@@ -47,12 +62,41 @@ vibe-coding-project/
 - 技术栈偏好（如 Python / React / 本地部署 / 云端）
 - 资源约束（单人维护 / 服务器配置 / 日处理量上限）
 - 第一版明确不做的内容
-- 已有的 PRD / 需求文档
+- 已有的需求资料（会议记录、旧版文档或聊天摘要，最终仍需落到 `spec.md`）
 
 **信息不全时的追问话术**：
 - 缺目标用户："这个工具主要给谁用？他们在什么场景下会用到？能举一个真实的痛点例子吗？"
 - 缺约束："第一版你最关心的边界是什么？比如单机还是分布式？要不要多用户？每日大概处理多少数据？"
 - 缺"不做什么"："这个项目第一版你明确不想做哪些功能？划清边界比列需求更重要。"
+
+## 多对话协作模型（贯穿七阶段）
+
+**核心原则**：对话是工作线程，仓库是共享记忆。不要同步整段聊天记录，只同步可执行的事实：需求、设计、决策、任务、证据和下一步。
+
+### 角色与写入边界
+
+| 对话角色 | 开工前必须读取 | 允许写入 | 禁止事项 |
+|---|---|---|---|
+| 主控 / 编排 | 全部事实文件、`git status --short` | `.active`、`.phase`、`tasks.md` 阶段状态、`handoff.md` 摘要 | 代替产品做业务决策；跳过用户门禁 |
+| 需求 / 产品 | `AGENTS.md`、用户目标、已有需求资料、`handoff.md` | `spec.md`、`decisions.md`、`handoff.md` | 未确认边界时写业务代码 |
+| UI / UX | `AGENTS.md`、`spec.md`、现有 `design.md`、`decisions.md`、`handoff.md` | `design.md`、`decisions.md`、设计资产、`handoff.md` | 擅自增删需求或改业务逻辑 |
+| 架构 / 方案 | `AGENTS.md`、`spec.md`、`design.md`、`decisions.md`、`handoff.md` | `plan.md`、`tasks.md`、`decisions.md`、`handoff.md` | 在方案未确认时大规模改代码 |
+| 开发 | `AGENTS.md`、`spec.md`、`design.md`、`plan.md`、`decisions.md`、`tasks.md`、`handoff.md` | 源码、测试、`tasks.md`、`handoff.md` | 自行补需求、改字段/状态/技术栈 |
+| 测试 / 验收 | `AGENTS.md`、`spec.md`、`design.md`、`plan.md`、`tasks.md`、`handoff.md` | 测试报告、`handoff.md` | 冒烟阶段顺手修代码 |
+
+**推荐团队拓扑**：一个主控对话负责编排与门禁，再按顺序建立产品、UX、架构、开发、测试对话。角色可以由同一个 AI 扮演，但同一时刻只推进一个角色；用户始终是最终产品决策人。
+
+**并发规则**：一个 `specs/<slug>/` 同时只允许一个主写线程。并行对话必须使用不同 slug，或明确只读 / 只分析；需要并行写代码时使用独立 worktree/分支。
+
+### 上下文接力五步法
+
+1. **Pull**：开工先读 `AGENTS.md` + 当前 `specs/<slug>/` 全部事实文件 + `git status --short`。
+2. **Recap**：用 5 行复述目标、已确认决策、未决问题、本次范围、下一步。
+3. **Conflict check**：发现文档冲突、设计缺失或需求歧义时立即停下，不得自行补全。
+4. **Work**：只修改角色边界内的文件；UI 任务没有 `design.md` 不得进入开发。
+5. **Writeback**：结束前更新事实文件和 `handoff.md`，写清完成内容、改动文件、验证证据、未决问题和下一位阅读入口。
+
+**上下文门禁**：没有 `spec.md` 不得开发；涉及 UI 但没有 `design.md` 不得开发；上一阶段结束但没有更新 `handoff.md`，不得开启下一阶段的新对话。完整规则与模板见 `references/context-handoff.md`。
 
 ## 七阶段工作流
 
@@ -63,14 +107,16 @@ vibe-coding-project/
 **关键动作**：
 1. **锁定需求起点**：用结构化 Prompt 一次性说清【谁】【场景】【问题】【希望 AI 做什么】【已知约束】【现在要做什么】
 2. **划清自动化边界**：区分"可以自动做的"和"必须人工决定的"两条链路，防止 AI 越过人工审核
-3. **建立 PRD 事实源**：把口头共识写成正式需求文档（PRD），后续所有设计和开发都引用同一份
+3. **建立规格事实源**：把口头共识整理成 `specs/<slug>/spec.md` 的五节内容；已确认决策写入 `decisions.md`，未决问题写成 Q-xxx，后续所有设计和开发都引用同一份
 
 **产出物**：
-- 一份完整的 PRD 文档（含项目定位、核心闭环、范围与不做清单、数据采集、评测引擎、看板预警、Badcase 归因、QA 草稿与人工审核、测试验收、风险边界）
+- `specs/<slug>/spec.md`：Problem / Requirements / Acceptance Criteria / 不做清单 / 自动化边界，恰好五个二级章节
+- `specs/<slug>/decisions.md`：已确认决策 D-xxx；未决问题 Q-xxx，且每条包含 Owner / Blocking / Next
+- `specs/<slug>/handoff.md`：需求阶段状态、证据、残留问题和下一位阅读入口
 
 **质量红线**：
 - 关键边界没有确认前，禁止写代码
-- 未确认的内容必须标记"待确认"，不得根据常见做法自行补齐
+- 未确认的内容必须变成 `Q-xxx` 问题并指定 Owner / Blocking / Next，不得根据常见做法自行补齐
 - 不得保留 TODO / TBD 占位说明
 
 ### 第二阶段：开源调研（先查轮子，再谈自研）
@@ -102,7 +148,7 @@ vibe-coding-project/
 **目标**：AI 输出的方案必须对照已确认的需求文档，不能"听起来专业就直接接受"。
 
 **关键动作**：
-1. **驳回偏离约束的方案**：如果 AI 用了 PRD 里没确认的技术栈（如 PRD 写了 SQLite，AI 却用 PostgreSQL），必须要求 AI 对照需求修订，不为旧方案辩护
+1. **驳回偏离约束的方案**：如果 AI 用了 `spec.md` / `design.md` / `decisions.md` 中没确认的技术栈或交互（如规格写了 SQLite，AI 却用 PostgreSQL），必须要求 AI 对照事实源修订，不为旧方案辩护
 2. **七层方案完整性检查**：逐层检查数据层 / 评测层 / 执行层 / 异常层 / 展示层 / 改进产物层 / 风险层，每层标记"已覆盖 / 部分覆盖 / 未覆盖"
 3. **固化 AGENTS.md 项目规则**：把技术栈、目录结构、字段命名、状态枚举、端口路由等"不可变约定"提前写死，防止开发中漂移
 4. **暴露开发歧义**：列出文件级实施方案，同时指出哪些地方存在两种以上合理解释，需要用户确认后才能开发
@@ -182,6 +228,7 @@ vibe-coding-project/
 
 **关键动作**：
 1. **确认交付边界**：只汇报可以被证据支持的结果 —— 当前分支和 commit、前后端启动方式、用户从哪个页面开始操作、已实现的核心链路、最后一轮自动化测试结果、最后一轮真实前端运行结果、当前仍保留的人工边界、已知但未纳入本轮的事项
+2. **验收后再归档**：只有用户明确接受交付后，才把 `.phase` 设为 `delivery`、移除 `.active`，并将规格目录移到 `specs/archive/YYYY-MM-DD-<slug>/`；AI 不得自行宣告“已验收”并解除活跃状态
 
 **质量红线**：
 - 不要把"测试通过"写成"产品一定没有问题"
@@ -190,7 +237,7 @@ vibe-coding-project/
 
 ## 硬规则（可直接自查）
 
-方法论靠自觉，但长会话里「自觉」会失效。下面十条是能机械判定的，每条都给出可执行命令；
+方法论靠自觉，但长会话里「自觉」会失效。下面包含 **10 条工程硬规则 + 2 条跨对话协作硬规则**，每条都给出可执行命令；
 完整版（含开工/收尾检查清单、常见借口对照）见 `references/hard-rules.md`。
 
 **先建这套目录约定**（AI 没有跨会话记忆，靠文件传递状态）：
@@ -200,8 +247,11 @@ vibe-coding-project/
 ├── AGENTS.md                  # 技术栈锁定 + 不可变约定
 ├── specs/<slug>/
 │   ├── spec.md                # 五节：问题/需求/验收标准/不做清单/自动化边界
+│   ├── design.md              # UI/交互/页面状态/设计验收（涉及 UI 时必需）
+│   ├── decisions.md           # 已确认决策、替代方案与 ADR
 │   ├── plan.md                # 七层方案
 │   ├── tasks.md               # 复选框任务
+│   ├── handoff.md             # 最新交接：状态/证据/未决问题/下一步
 │   ├── .active                # 激活标记（恰好一个）
 │   ├── .phase                 # 当前阶段
 │   └── .accepted-<阶段>       # 人工验收标记
@@ -224,29 +274,44 @@ vibe-coding-project/
 | 8 | **前后端分离** | `grep -rn "apps/api" apps/web/src` 应为空 | 共享类型搬到 packages/contracts |
 | 9 | **Git 纪律** | `git branch --show-current` 不能是 main/master/develop | 建 feat/<slug> 分支 |
 | 10 | **先查轮子**：写源码前必须做过开源调研 | `test -f docs/oss-survey.md && echo ok` | 先调研，别重复造轮子 |
+| 11 | **上下文接力**：开工前必须读取当前规格和 handoff，结束后必须写回 | `test -f specs/<slug>/handoff.md && echo ok`；开工前 `git status --short` | 先补 `handoff.md`，禁止凭聊天记忆继续 |
+| 12 | **设计事实源**：涉及 UI 的开发前必须有 `design.md` | `test -f specs/<slug>/design.md && echo ok` | 先让设计对话产出页面结构/状态/交互/验收，再开发 |
 
-### 三个可直接复制的检查脚本
+### 可直接复制的检查脚本
 
 表格里为了让竖线正常显示做过转义，**实际执行请用下面这些块**（无转义，可整段粘贴）：
 
 ```bash
 # 规则 2：spec.md 五节检查
 f=specs/<slug>/spec.md
-for h in Problem Requirements "Acceptance Criteria" 不做 自动化边界; do
-  grep -qE "^## .*${h}" "$f" && echo "ok   $h" || echo "MISS $h"
+for h in Problem Requirements "Acceptance Criteria" 不做清单 自动化边界; do
+  grep -qE "^## ${h}[[:space:]]*$" "$f" && echo "ok   $h" || echo "MISS $h"
 done
 ```
 
 ```bash
-# 规则 3：plan.md 七层检查（输出 7 表示齐全）
-grep -oE "数据层|评测层|核心业务层|执行层|异常层|展示层|改进产物层|风险层" \
-  specs/<slug>/plan.md | sort -u | wc -l
+# 规则 3：plan.md 七层检查（应输出 7 个 ok）
+f=specs/<slug>/plan.md
+for h in 数据层 核心业务层 执行层 异常层 展示层 改进产物层 风险层; do
+  if [ "$h" = "核心业务层" ]; then
+    grep -qE '^## (核心业务层|评测层)$' "$f" && echo "ok   $h" || echo "MISS $h"
+  else
+    grep -qE "^## ${h}$" "$f" && echo "ok   $h" || echo "MISS $h"
+  fi
+done
 ```
 
 ```bash
 # 规则 5：占位符检查（无输出表示通过）
-grep -nE "TODO|TBD|FIXME|待确认|待补充" specs/<slug>/*.md AGENTS.md
+grep -nE "TODO|TBD|FIXME|待确认|待补充|replace-me|【[^】]+】" specs/<slug>/*.md AGENTS.md
 ```
+
+```bash
+# 规则 11-12：上下文门禁（把 <slug> 换成当前规格目录名）
+bash references/scripts/context-gate.sh <slug> --ui
+```
+
+脚本会检查：活跃规格是否唯一、`spec/decisions/tasks/handoff` 与 `.active/.phase` 是否齐全；`--ui` 追加 `design.md`，`--dev` 追加 `plan.md` 和 `docs/oss-survey.md`；同时检查必需章节、裸占位符、分支合规性，并打印下一次对话的阅读顺序。
 
 ### 破坏性操作禁令
 
@@ -262,6 +327,8 @@ echo "活跃规格:"; ls specs/*/.active 2>/dev/null
 echo "当前阶段:"; cat specs/*/.phase 2>/dev/null
 echo "当前分支:"; git branch --show-current
 echo "未完成任务:"; grep -c "^- \[ \]" specs/*/tasks.md 2>/dev/null
+echo "交接文件:"; ls specs/*/handoff.md 2>/dev/null
+echo "最近交接:"; sed -n '1,60p' specs/*/handoff.md 2>/dev/null
 
 # 提交前：能不能提交？
 grep -c "^- \[ \]" specs/<slug>/tasks.md     # 必须是 0
@@ -286,7 +353,8 @@ git status --porcelain                          # 改动范围符合预期吗
 
 | 阶段 | 门禁 | 不通过怎么办 |
 |---|---|---|
-| 需求对齐 | PRD 完整 + 所有关键边界已确认 | 继续追问，直到边界清晰 |
+| 跨对话开工前 | 活跃规格唯一 + `spec/decisions/tasks/handoff` 齐全；UI 加 `design.md`，开发加 `plan.md` + `docs/oss-survey.md` + 复述无冲突 | 先补上下文，不进入新阶段 |
+| 需求对齐 | `spec.md` 五节完整 + 关键边界已确认 + Q 项均有 Owner / Blocking / Next | 继续追问，直到边界清晰 |
 | 开源调研 | `docs/oss-survey.md` 有候选表 + 路线决策；或写明「已调研无合适项目」及检索记录 | 补做检索，别直接跳去设计 |
 | 方案输出 | 七层方案无"未覆盖" + AGENTS.md 无占位符 + 文件级方案无歧义 | 补缺口，歧义项用户确认 |
 | MVP 开发 | 三层验收全部通过（状态 + 内容 + 页面链路） | 回到对应模块修复 |
@@ -298,15 +366,17 @@ git status --porcelain                          # 改动范围符合预期吗
 
 | 异常场景 | 处理方式 |
 |---|---|
-| AI 写着写着跑偏了 | 回到需求对齐阶段，重新出示 PRD 和 AGENTS.md，要求 AI 对照修订，不为旧方案辩护 |
-| 需求中途变更 | 先更新 PRD 和 AGENTS.md，再改代码。未经确认不得擅自改技术栈、字段或状态 |
+| AI 写着写着跑偏了 | 回到需求对齐阶段，重新出示 `spec.md`、`design.md`、`decisions.md` 和 `AGENTS.md`，要求 AI 对照修订，不为旧方案辩护 |
+| 多个对话不同步 | 不要把聊天记录复制来复制去；先更新 `handoff.md`，让新对话从同一套事实源重新加载 |
+| 设计对话和开发结果不一致 | 检查 `design.md` 是否存在、是否包含页面状态与验收；开发对话不得在缺失设计时自行发挥 |
+| 需求中途变更 | 先更新 `spec.md` / `design.md` / `decisions.md` 和受影响的 `AGENTS.md`，再改代码。未经确认不得擅自改技术栈、字段或状态 |
 | 测试一直不通过 | 不要在测试阶段顺手改代码。先记录问题现象，进入 Bug 改进阶段系统化诊断 |
 | 发现 AI 编造了内容（如 QA 草稿编造政策） | 保持 draft 状态，不批准、不导出。技术调用成功 ≠ 内容可用 |
 | 某个模块只有测试没有生产代码 | 明确报告缺口，说明是否阻塞，给出最小前置修复范围，等用户确认后再扩大范围 |
 
 ## 相邻 Skill 路由
 
-- 只需要写 PRD / 需求文档 → 用 `ai-requirements-analysis`
+- 只需要写需求文档 / 把想法整理成 `spec.md` → 用 `ai-requirements-analysis`
 - 只需要做面试准备 / 简历优化 → 用对应专项 skill
 - 只需要做产品需求分析 → 用 `product-analysis`
 - 本 skill 聚焦：**用 AI 驱动开发方式从零推进一个真实软件项目的完整工作流**

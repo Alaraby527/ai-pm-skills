@@ -6,7 +6,7 @@
 
 ## 这是什么
 
-AI PM SkillKit 不是零散的 Prompt，而是一套按工作职责组织的 AI 产品经理工具箱。当前保留 20 个独立 Skill 和 1 个项目 Workflow。
+AI PM SkillKit 不是零散的 Prompt，而是一套按工作职责组织的 AI 产品经理工具箱。当前保留 22 个独立 Skill 和 1 个项目 Workflow。
 
 每个 Skill 都包含：
 
@@ -79,7 +79,7 @@ AI PM SkillKit 不是零散的 Prompt，而是一套按工作职责组织的 AI 
 
 | Skill | 主要用途 |
 |---|---|
-| [vibe-coding-project](skills/vibe-coding-project/SKILL.md) | Vibe Coding 七阶段项目推进法：需求对齐→开源调研→方案输出→MVP开发→项目测试→Bug改进→最终交付，含 26 个可直接复制的 Prompt 模板、三层验收清单、开源调研环节，以及十条可自查硬规则（规格先行/先查轮子/五节 spec/七层 plan/三层验收/冒烟只读/前后端分离/Git 纪律/破坏性操作禁令），每条都配可执行检查命令，在 Claude Code / Cursor / Codex / DSH 等任意 agent 里都能落地 |
+| [vibe-coding-project](skills/vibe-coding-project/SKILL.md) | Vibe Coding 新项目严格流程：一个 AI 跨对话模拟产品、UX、架构、开发、测试团队，按七阶段推进；用 `spec/design/decisions/plan/tasks/handoff` 共享事实源和 `Pull→Recap→Conflict Check→Work→Writeback` 接力协议解决需求与开发不同步。含 29 个 Prompt 模板、上下文门禁、三层验收、10 条工程硬规则和 2 条协作硬规则 |
 
 ## 项目 Workflow
 
@@ -117,8 +117,8 @@ ai-pm-skills/
 │   │   └── interview-prep / resume-jd-align / campus-apply-pipeline
 │   ├── 日常工作与内容表达
 │   │   └── weekly-report / script-polish / code-video
-│   └── Skill 开发与维护
-│       └── skill-creator
+│   ├── Skill 开发与维护
+│   │   └── skill-creator
 │   └── 工程开发与 AI 驱动开发
 │       └── vibe-coding-project
 ├── workflows/
@@ -130,7 +130,7 @@ ai-pm-skills/
 
 ## 源码与打包状态
 
-当前 `dist/` 中有 13 个已打包文件，均与当前保留的源码或 Workflow 对应。
+当前 `dist/` 中有 14 个已打包文件，均与当前保留的源码或 Workflow 对应。
 
 以下 Skill 当前有源码，但还没有对应的 `.skill` 包：
 
@@ -142,7 +142,6 @@ prompt-writing
 resume-jd-align
 script-polish
 skill-quality-checker
-vibe-coding-project
 ```
 
 打包文件只是安装产物，源码目录中的 `SKILL.md` 才是维护入口。新增或修改 Skill 后，应同步更新 README 和对应打包文件。
@@ -198,7 +197,7 @@ ai-pm-project-workflow
 
 方法论、模板和案例应结合具体业务、数据权限和风险边界使用。许可证信息以仓库中的实际声明为准。
 
-<!-- build: alr527_hydra_2026 | updated 2026.11 -->
+<!-- build: alr527_hydra_2026 | updated 2026.12 -->
 
 ---
 
