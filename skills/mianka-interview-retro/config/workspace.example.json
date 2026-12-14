@@ -1,0 +1,11 @@
+{
+  "workspace": "~/resume-vault/80-复盘/面卡",
+  "vault_root": "~/resume-vault",
+  "experience_dirs": [
+    "20-素材库/工作经历",
+    "20-素材库/项目经历",
+    "20-素材库/技能栈"
+  ],
+  "profile_dirs": ["10-个人信息"],
+  "created_at": "2026-11-21T16:00:00+08:00"
+}

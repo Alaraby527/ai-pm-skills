@@ -74,6 +74,7 @@ AI PM SkillKit 不是零散的 Prompt，而是一套按工作职责组织的 AI 
 | Skill | 主要用途 |
 |---|---|
 | [retro-landing-sop](skills/retro-landing-sop/SKILL.md) | 内核 5 条 + 4 条守卫 + 场景参数表，30+ 条招式（日 / 周 / 月·项目 / 实习 / 面试 / landing / 学习型）+ 默认引导模式（先问后判，不代填）；含周报四遍读法、转正三问、概念修正表 |
+| [mianka-interview-retro](skills/mianka-interview-retro/SKILL.md) | 面试后全量复盘：逐题还原、双答案、六维题库沉淀、共性短板；含林木「对齐面试官预期」三查（拆 JD 定考察点 → 逐题标命中/偏/未答到 → 找 level 更高的人定深度），命中优先于流畅 |
 
 ### 8. Skill 开发与维护
 
@@ -124,7 +125,8 @@ ai-pm-skills/
 │   ├── 日常工作与内容表达
 │   │   └── weekly-report / script-polish / code-video
 │   ├── 复盘与入职落地
-│   │   └── retro-landing-sop
+│   │   ├── retro-landing-sop
+│   │   └── mianka-interview-retro
 │   ├── Skill 开发与维护
 │   │   └── skill-creator
 │   └── 工程开发与 AI 驱动开发
@@ -138,7 +140,7 @@ ai-pm-skills/
 
 ## 源码与打包状态
 
-当前 `dist/` 中有 15 个已打包文件，均与当前保留的源码或 Workflow 对应。
+当前 `dist/` 中有 16 个已打包文件，均与当前保留的源码或 Workflow 对应。
 
 以下 Skill 当前有源码，但还没有对应的 `.skill` 包：
 
