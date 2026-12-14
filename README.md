@@ -69,13 +69,20 @@ AI PM SkillKit 不是零散的 Prompt，而是一套按工作职责组织的 AI 
 | [script-polish](skills/script-polish/SKILL.md) | 汇报稿、口播稿、视频脚本和表达润色 |
 | [code-video](skills/code-video/SKILL.md) | 用代码（HTML / React）把分镜表渲染成视频并导出 MP4：HyperFrames / Remotion 双栈自动选型、环境自检与渲染校验脚本、两套已实测模板 |
 
-### 7. Skill 开发与维护
+### 7. 复盘与入职落地
+
+| Skill | 主要用途 |
+|---|---|
+| [retro-landing-sop](skills/retro-landing-sop/SKILL.md) | 五种粒度的复盘（周 KISS / 项目四步法 + GRAI / 实习六模块 / 面试 SOP / 事件十分钟）+ 入职 90 天 landing：周报四遍读法、字段判读、术语台账、转正逻辑 |
+
+### 8. Skill 开发与维护
 
 | Skill | 主要用途 |
 |---|---|
 | [skill-creator](skills/skill-creator/SKILL.md) | 创建 Skill、设计触发条件、输入输出和异常兜底 |
+| [skill-creator-for-work](skills/skill-creator-for-work/SKILL.md) | 基于 TDD 的 Skill 写作：先跑基线看失败、再按失败类型选写法；含输出契约、description 规则、措辞微测和部署清单 |
 
-### 8. 工程开发与 AI 驱动开发
+### 9. 工程开发与 AI 驱动开发
 
 | Skill | 主要用途 |
 |---|---|
@@ -117,8 +124,10 @@ ai-pm-skills/
 │   │   └── interview-prep / resume-jd-align / campus-apply-pipeline
 │   ├── 日常工作与内容表达
 │   │   └── weekly-report / script-polish / code-video
+│   ├── 复盘与入职落地
+│   │   └── retro-landing-sop
 │   ├── Skill 开发与维护
-│   │   └── skill-creator
+│   │   └── skill-creator / skill-creator-for-work
 │   └── 工程开发与 AI 驱动开发
 │       └── vibe-coding-project
 ├── workflows/
@@ -130,7 +139,7 @@ ai-pm-skills/
 
 ## 源码与打包状态
 
-当前 `dist/` 中有 14 个已打包文件，均与当前保留的源码或 Workflow 对应。
+当前 `dist/` 中有 16 个已打包文件，均与当前保留的源码或 Workflow 对应。
 
 以下 Skill 当前有源码，但还没有对应的 `.skill` 包：
 
