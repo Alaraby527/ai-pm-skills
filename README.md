@@ -79,8 +79,7 @@ AI PM SkillKit 不是零散的 Prompt，而是一套按工作职责组织的 AI 
 
 | Skill | 主要用途 |
 |---|---|
-| [skill-creator](skills/skill-creator/SKILL.md) | 创建 Skill、设计触发条件、输入输出和异常兜底 |
-| [skill-creator-for-work](skills/skill-creator-for-work/SKILL.md) | 基于 TDD 的 Skill 写作：先跑基线看失败、再按失败类型选写法；含输出契约、description 规则、措辞微测和部署清单 |
+| [skill-creator](skills/skill-creator/SKILL.md) | 创建或重构 Skill：质量合同、P0 阻断、八维预检，外加基线与失败对齐（TDD 式写作）、输出契约写法、description 规则、措辞微测和部署清单 |
 
 ### 9. 工程开发与 AI 驱动开发
 
@@ -127,7 +126,7 @@ ai-pm-skills/
 │   ├── 复盘与入职落地
 │   │   └── retro-landing-sop
 │   ├── Skill 开发与维护
-│   │   └── skill-creator / skill-creator-for-work
+│   │   └── skill-creator
 │   └── 工程开发与 AI 驱动开发
 │       └── vibe-coding-project
 ├── workflows/
@@ -139,7 +138,7 @@ ai-pm-skills/
 
 ## 源码与打包状态
 
-当前 `dist/` 中有 16 个已打包文件，均与当前保留的源码或 Workflow 对应。
+当前 `dist/` 中有 15 个已打包文件，均与当前保留的源码或 Workflow 对应。
 
 以下 Skill 当前有源码，但还没有对应的 `.skill` 包：
 
