@@ -79,7 +79,7 @@ AI PM SkillKit 不是零散的 Prompt，而是一套按工作职责组织的 AI 
 
 | Skill | 主要用途 |
 |---|---|
-| [skill-creator](skills/skill-creator/SKILL.md) | 创建或重构 Skill：质量合同、P0 阻断、八维预检，外加基线与失败对齐（TDD 式写作）、输出契约写法、description 规则、措辞微测和部署清单 |
+| [skill-creator](skills/skill-creator/SKILL.md) | 创建或重构 Skill：质量合同、P0 阻断、八维预检 + 基线与失败对齐（TDD 式写作）、输出契约写法、措辞微测与部署清单；附 `init_skill.py` / `quick_validate.py` 脚手架 |
 
 ### 9. 工程开发与 AI 驱动开发
 
