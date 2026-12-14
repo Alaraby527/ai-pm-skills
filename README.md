@@ -73,7 +73,7 @@ AI PM SkillKit 不是零散的 Prompt，而是一套按工作职责组织的 AI 
 
 | Skill | 主要用途 |
 |---|---|
-| [retro-landing-sop](skills/retro-landing-sop/SKILL.md) | 五种粒度的复盘（周 KISS / 项目四步法 + GRAI / 实习六模块 / 面试 SOP / 事件十分钟）+ 入职 90 天 landing：周报四遍读法、字段判读、术语台账、转正逻辑 |
+| [retro-landing-sop](skills/retro-landing-sop/SKILL.md) | 内核 5 条 + 4 条守卫 + 场景参数表，30+ 条招式（日 / 周 / 月·项目 / 实习 / 面试 / landing / 学习型）+ 默认引导模式（先问后判，不代填）；含周报四遍读法、转正三问、概念修正表 |
 
 ### 8. Skill 开发与维护
 
