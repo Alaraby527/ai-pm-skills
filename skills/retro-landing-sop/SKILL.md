@@ -39,6 +39,7 @@ description: |
 | 实习 | 你负责的指标 | 数据、产出、他人反馈 | STAR case、量化句 | 工作习惯 |
 | 面试 | 面试官考察点（拆 JD 得出） | 问题原话 + 我的回答 | 逐字稿 | 答题结构 |
 | Landing | 你被考核的指标 | 周报、文档、会议 | 价值链、提案 | 沟通与留痕习惯 |
+| 学习 | 这段学完要换来什么（H5 标尺） | 合书结构树、答题、卡壳点 | 概念修正表、结构树、错题列 | 下一段学习的一个动作 |
 
 **换场景只换这四格，内核和守卫不动。** 换模板越勤，越容易放弃。
 
@@ -76,7 +77,7 @@ description: |
 | 实习要结束 | 实习 | §E | `assets/internship-retro.md` |
 | 面完一场、面试挂了 | 面试 | §F | 交给 `mianka-interview-retro` |
 | 入职、landing、周报看不懂 | Landing | §G | — |
-| 学完一段课/读完一章/学完一个工具 | 学习型 | §H | — |
+| 学完一段课/读完一章/学完一个工具 | 学习型 | §H | `references/retro-learning.md` |
 
 判断不了就问一句：「你要复盘的是今天、这一周、这个月、一个项目，还是学完的这段东西？」不要猜。
 
@@ -84,7 +85,7 @@ description: |
 
 ## 招式库
 
-`references/moves.md` 是主文件：按场景分组的 30 条招式，每条写清「触发情境 → 动作 → 怎么算做到 → 出处」。**执行时先读它**，不要再从内核往下推。
+`references/moves.md` 是主文件：按场景分组的 50 条招式，每条写清「触发情境 → 动作 → 怎么算做到 → 出处」。**执行时先读它**，不要再从内核往下推。学习型复盘另有一整套流程与模板，在 `references/retro-learning.md`。
 
 场景细则（周报四遍读法、字段判读表、看不懂的四级求助、逐题还原做法）仍在各自的 references 里，只在对应场景才打开。
 
@@ -98,7 +99,7 @@ description: |
 
 | 文件 | 用途 | 何时读 |
 |---|---|---|
-| `references/moves.md` | 30 条招式（触发/动作/判据/出处） | **每次执行都读** |
+| `references/moves.md` | 50 条招式（触发/动作/判据/出处） | **每次执行都读** |
 | `references/retro-daily.md` | 日三档模板与验收 | 日复盘 |
 | `references/retro-weekly.md` | KISS 四格细则 | 周复盘 |
 | `references/retro-project.md` | 项目复盘四步、四宫格步骤定位 | 项目/月 |
@@ -106,4 +107,5 @@ description: |
 | `references/retro-internship.md` | 实习五模块、STAR 提炼 | 实习结束 |
 | `references/retro-interview.md` | 面试复盘 45 分钟时间盒（全量还原交给 mianka） | 面试 |
 | `references/landing-90d.md` | 30/60/90 天、周报四遍读法、四级求助 | Landing |
+| `references/retro-learning.md` | 学习型复盘一整套（四段主干、模板、症状快查） | 学习型 |
 | `references/source-methods.md` | 八个来源的原文还原、边界、增量筛 | 想改 skill 时 |
